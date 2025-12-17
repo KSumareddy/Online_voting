@@ -1,0 +1,396 @@
+<html><head>
+<script type="text/javascript"><!--
+function getcountries()
+{
+	//alert("in metjhod");
+var countrytag=document.getElementById("country");
+var xmlhttp=new XMLHttpRequest();
+xmlhttp.open("get","./DataRetriver?action=country",true);
+xmlhttp.send();
+//alert("after send");
+
+xmlhttp.onreadystatechange=function(){
+	//alert("in if");
+	if(xmlhttp.readyState==4 && xmlhttp.status==200)
+{
+//alert("in if");
+var option=document.createElement("option");
+option.value="select";
+option.text="select";
+countrytag.add(option);
+var response=eval("("+xmlhttp.responseText+")");
+var country=response.country;
+//alert(""+country.length)
+
+for (var i=0;i<country.length;i++)
+{
+	//alert("in for");
+var option=document.createElement("option");
+option.value=country[i].countryid;
+option.text=country[i].countryname;
+countrytag.add(option);
+	}
+
+
+
+	}
+
+}
+
+}
+
+
+
+//paste here
+function getState()
+{
+	//alert("in metjhod");
+
+var cid=document.getElementById("country").value;
+	
+var statetag=document.getElementById("state");
+statetag.innerHTML="";
+var xmlhttp=new XMLHttpRequest();
+xmlhttp.open("get","./DataRetriver?action=state&countryId="+cid+"",true);
+xmlhttp.send();
+//alert("after send");
+
+xmlhttp.onreadystatechange=function(){
+	//alert("in if");
+	if(xmlhttp.readyState==4 && xmlhttp.status==200)
+{
+//alert("in if");
+var option=document.createElement("option");
+option.text="select";
+statetag.add(option);
+
+var response=eval("("+xmlhttp.responseText+")");
+var state=response.state;
+//alert(""+state.length)
+for (var i=0;i<state.length;i++)
+{
+	//alert("in for");
+var option=document.createElement("option");
+option.value=state[i].stateid;
+option.text=state[i].statename;
+statetag.add(option);
+	}
+
+
+
+	}
+
+}
+
+}
+
+function getCity()
+{
+	//alert("in metjhod");
+	var sid=document.getElementById("state").value;
+	var citytag=document.getElementById("city");
+
+citytag.innerHTML="";
+	
+var xmlhttp=new XMLHttpRequest();
+xmlhttp.open("get","./DataRetriver?action=city&stateid="+sid+"",true);
+xmlhttp.send();
+//alert("after send");
+
+xmlhttp.onreadystatechange=function(){
+	//alert("in if");
+	if(xmlhttp.readyState==4 && xmlhttp.status==200)
+{
+//alert("in if");
+var option=document.createElement("option");
+option.value="select";
+option.text="select";
+citytag.add(option);
+
+var response=eval("("+xmlhttp.responseText+")");
+var city=response.city;
+//alert(""+city.length)
+
+for (var i=0;i<city.length;i++)
+{
+	//alert("in for");
+var option=document.createElement("option");
+option.value=city[i].cityid;
+option.text=city[i].cityname;
+citytag.add(option);
+	}
+
+
+
+	}
+
+}
+
+}
+
+function getSecurity()
+{
+var secquetiontag=document.getElementById("sec");	
+var xmlhttp=new XMLHttpRequest();
+xmlhttp.open("get","./DataRetriver?action=sec_que",true);
+xmlhttp.send();
+
+
+xmlhttp.onreadystatechange=function(){
+
+	if(xmlhttp.readyState==4 && xmlhttp.status==200)
+{
+		var option=document.createElement("option");
+		option.value="select";
+		option.text="select";
+		secquetiontag.add(option);
+
+var response=eval("("+xmlhttp.responseText+")");
+var secquetion=response.security;
+
+
+for (var i=0;i<secquetion.length;i++)
+{
+	
+var option=document.createElement("option");
+//option.value=secquetion[i].secquetion;
+option.text=secquetion[i].secquetion;
+secquetiontag.add(option);
+	}
+
+
+
+	}
+
+}
+
+}
+function check()
+{
+var s=task.fname.value.length;
+var u=task.lname.value.length;
+var p=task.uname.value.length;
+var q=task.pwd.value.length;
+var r=task.email.value.length;
+var t=task.phn.value.length;
+var x=task.address.value.length;
+
+
+
+if(s==0)
+{
+alert("first name should be presented");
+return false;
+}
+
+else if(s<2||s>40)
+{
+alert("first name should be in b/w 2 & 20");
+return false;
+}
+
+
+
+else if(u==0)
+{
+alert("last name should be presented");
+return false;
+}
+
+else if(u<1||u>30)
+{
+alert("last name should be in b/w 1 & 30");
+return false;
+}
+else if(p==0)
+{
+alert("user name should be presented");
+return false;
+}
+
+else if(p<2||p>30)
+{
+alert("user name should be in b/w 2 & 30");
+return false;
+}
+
+
+
+
+else if(q==0)
+{
+alert("password should be presented");
+return false;
+}
+
+else if(q<6||q>40)
+{
+alert("password should be in b/w 6 & 40");
+return false;
+}
+
+else if(r==0)
+{
+alert("email should be presented");
+return false;
+}
+
+else if(r<6||r>40)
+{
+alert("email should be in b/w 6 & 40");
+return false;
+}
+else if(t==0)
+{
+alert("phone number should be presented");
+return false;
+}
+
+else if(t<10||t>20)
+{
+alert("phone number should be in b/w 10 & 20");
+return false;
+}
+else if(x==0)
+{
+alert("address should be presented");
+return false;
+}
+
+else if(x<2||x>20)
+{
+alert("address should be above  2");
+return false;
+}
+
+
+else
+{
+return true;
+}
+
+}
+
+
+
+
+</script>
+</head>
+<body onload="getcountries(),getSecurity()" bgcolor='#3399CC'>
+
+
+
+
+
+<form action='DataInsert' onsubmit='return check()' name="task">
+<div align="left">
+<right><button><a href="home.html"/>Home</a></button></right>
+<img src="images/header2.jpg" style="position: absolute;top: 50px;left: 0px;width: 850;height: 600;"></div>
+<div align="right">
+<table width="400px" cellspacing="3px" cellpadding="3px" style="border:1px double #483D8B;border-radius:5px;position: absolute;right: 100px;">
+<tr>
+<th  colspan="2"  bgcolor="#0066ff"><u>Registration form</u></th>
+</tr>
+
+<tr>
+	<td>First name</td>
+	<td><input type='text' name="fname"/>
+</tr>
+
+<tr>
+	<td>Last name</td>
+	<td><input type='text' name="lname"/>
+</tr>
+
+<tr>
+	<td>Gender</td>
+	<td><input type='radio' name='gen' value='male' checked/>Male
+	<input type='radio' name='gen' value='female'/>Female</td>
+</tr>
+
+<tr>
+	<td>DOB</td>
+	<td><input type='date' name='date'/> 
+	</td>
+</tr>
+
+<tr>
+	<td>Username</td>
+	<td><input type='text' name="uname"/></td>
+
+</tr>
+
+<tr>
+	<td>Password</td>
+	<td><input type='password' name="pwd"/></td>
+</tr>
+<tr>
+	<td>Email</td>
+	<td><input type='text'/ name="email"></td>
+</tr>
+
+<tr>
+	<td>Phone number</td>
+	<td><input type='number' name="phn"/></td>
+</tr>
+
+<tr>
+	<td>Address</td>
+	<td><textarea rows='5' cols='20' name="address"></textarea></td>
+</tr>
+
+
+<tr>
+	<td>Country Name</td>
+	<td>
+<select name='' id="country" onchange="getState()">
+	</select>
+	</td>
+</tr>
+
+<tr><td>State Name</td>
+	<td>
+<select name='' id="state" onchange="getCity()">
+	
+	
+</select>
+	</td>
+
+	
+</tr>
+<tr><td>City Name</td>
+	<td>
+<select name='city' id="city">
+		
+</select>
+	</td>
+
+	
+</tr>
+<tr>
+	<td>Security Que</td>
+	<td><select name='secq' id="sec"></select></td>
+
+</tr>
+
+
+<tr>
+	<td>Security Answer</td>
+	<td><input type='text' name="sec"/></td>
+
+</tr>
+
+
+
+
+
+<tr>
+	<td align='center' colspan='2'><input type="submit" name="submit" value="Register"/>
+			   <input type='reset' name="reset" value='reset'/>
+	</td>
+</table>
+</div>
+
+</form>
+</body>
+</html>

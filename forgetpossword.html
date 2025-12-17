@@ -1,0 +1,78 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<title>Insert title here</title>
+
+<script type="text/javascript">
+
+
+
+function main()
+{
+	//alert("main");
+}
+function getSecurity()
+{
+	//alert("inmain");
+var secquetiontag=document.getElementById("sec");	
+var xmlhttp=new XMLHttpRequest();
+xmlhttp.open("get","./DataRetriver?action=sec_que",true);
+xmlhttp.send();
+
+
+xmlhttp.onreadystatechange=function(){
+
+	if(xmlhttp.readyState==4 && xmlhttp.status==200)
+{
+//alert("inif");
+var option=document.createElement("option");
+		option.value="select";
+		option.text="select";
+		secquetiontag.add(option);
+
+var response=eval("("+xmlhttp.responseText+")");
+var secquetion=response.security;
+
+
+for (var i=0;i<secquetion.length;i++)
+{
+	
+var option=document.createElement("option");
+option.value=secquetion[i].secquetion;
+option.text=secquetion[i].secquetion;
+secquetiontag.add(option);
+	}
+
+
+
+	}
+
+}
+
+}
+</script>
+</head>
+
+<body onload="getSecurity()">
+<img alt="" src="images/fgpwd3.gif" align="middle">
+<form action="forgetPassword">
+<center><h1 style="color:#008000;position: absolute;top: 200px;left: 700px;">Login</h1></center>
+<table width="400px" cellspacing="3px" cellpadding="3px" style="border:1px double #483D8B;border-radius:5px;position: absolute;right: 400px;">
+
+<tr><td><b>UserName :</b></td><td><input type="text" name="username" /></td></tr>
+<tr>
+<td><b>security question:</b></td>
+	<td><select name="secques" id="sec">
+	<option value="secques">select</option>
+	</select></td>
+	</tr>	
+    <tr><td><b>SecurityAnswer:</b></td><td><input type="text" name="sans"/></td></tr>
+    <tr> <tD></tD>  <td> <input type="submit" value="Submit" /> <input type="reset" value="Reset" /></td></tr>
+</table>
+
+
+
+</form>
+</body>
+</html>
